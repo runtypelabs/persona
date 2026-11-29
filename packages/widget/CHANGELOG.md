@@ -1,5 +1,11 @@
 # @runtypelabs/persona
 
+## 4.39.4
+
+### Patch Changes
+
+- 4e76d33: Define the missing `persona-p-4` utility so component directive bubbles receive their intended padding.
+
 ## 4.39.3
 
 ### Patch Changes
