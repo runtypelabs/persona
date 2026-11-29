@@ -1964,6 +1964,10 @@
   padding: 0.75rem;
 }
 
+.persona-p-4 {
+  padding: 1rem;
+}
+
 .persona-px-2 {
   padding-left: 0.5rem;
   padding-right: 0.5rem;
