@@ -9,8 +9,8 @@ import { fileURLToPath } from "node:url";
 // `@runtypelabs/persona` package sit inside the compilable root.
 const repoRoot = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 
-// The repo enables pnpm's global virtual store, so node_modules symlinks into a
-// store outside the repo (unless it is configured inside it, as on Vercel).
+// Local installs use pnpm's global virtual store outside the repo by default.
+// vercel.json disables it so server function files stay inside the build root.
 // Turbopack only follows symlinks inside its root, so add the store as an
 // extra root. No-op when the store is in-repo or the GVS is off.
 const nextPkg = realpathSync(createRequire(import.meta.url).resolve("next/package.json"));
