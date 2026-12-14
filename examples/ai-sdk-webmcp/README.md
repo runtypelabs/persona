@@ -97,11 +97,12 @@ which is exactly what this backend is.
 
 ## Deploy on Vercel
 
-There's no Vercel project for this example in-repo: to get a PR preview, create
-a Vercel project pointed at this subdirectory:
+To deploy your own copy, point a Vercel project at this subdirectory:
 
 - **Root Directory:** `examples/ai-sdk-webmcp`
-- **Build Command:** `pnpm --filter @runtypelabs/persona build && next build`
+- **Install and build:** use the commands in [vercel.json](./vercel.json).
+  The install disables pnpm's global virtual store so Next.js doesn't trace
+  server function dependencies outside Vercel's build directory.
 - **Env:** none required: model calls go through the AI Gateway, authenticated
   automatically by the deployment's OIDC token. (Locally you set
   `AI_GATEWAY_API_KEY`; on Vercel you don't.)
