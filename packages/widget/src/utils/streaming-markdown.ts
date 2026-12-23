@@ -166,7 +166,9 @@ export const stabilizeStreamingMarkdown = (source: string): string => {
     prose = "";
   };
   for (const line of source.match(/[^\n]*\n|[^\n]+$/g) ?? []) {
-    const match = /^(?: {0,3}> ?)* {0,3}(?:[-+*] )?(`{3,}|~{3,})(.*)/.exec(line);
+    // Group spaces by their adjacent quote marker so each prefix has only
+    // one interpretation, even when there are many nested blockquotes.
+    const match = /^(?: {0,3}>(?: {0,4}>)* {0,4}| {0,3})(?:[-+*] )?(`{3,}|~{3,})(.*)/.exec(line);
     if (fence) {
       output += line;
       if (match && match[1][0] === fence[0] && match[1].length >= fence.length && !match[2].trim()) fence = "";

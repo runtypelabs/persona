@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { stabilizeStreamingMarkdown as stabilize } from "./streaming-markdown";
-import { createMarkdownProcessor } from "../postprocessors";
+import { createMarkdownProcessor, preprocessStreamingMarkdown } from "../postprocessors";
 
 const markdown = createMarkdownProcessor();
 
@@ -95,6 +95,28 @@ describe("streaming Markdown display", () => {
   it("preserves whitespace outside a temporarily completed emphasis span", () => {
     expect(stabilize("**hello ")).toBe("**hello** ");
     expect(stabilize("**hello\n\nNext")).toBe("**hello**\n\nNext");
+  });
+
+  it("preprocesses deeply nested quote prefixes as ordinary streaming text", () => {
+    // Keep the case bounded so a regression cannot stall the runner indefinitely.
+    const source = " > ".repeat(30) + "text";
+    const start = performance.now();
+    expect(preprocessStreamingMarkdown(source, true)).toBe(source);
+    expect(performance.now() - start).toBeLessThan(500);
+    expect(preprocessStreamingMarkdown(source, false)).toBe(source);
+  });
+
+  it.each([
+    "   >    >    ",
+    "   >    >    - ",
+    "   + ",
+    ">",
+    "",
+  ])("preserves fences with prefix %j", (prefix) => {
+    for (const marker of ["```", "~~~"]) {
+      const fenced = prefix + marker + "md\n**literal\n" + prefix + marker + "\n";
+      expect(preprocessStreamingMarkdown(fenced + "**prose", true)).toBe(fenced + "**prose**");
+    }
   });
 
   it("continues table completion outside code fences", () => {
