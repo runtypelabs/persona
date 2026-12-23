@@ -1,5 +1,11 @@
 # @runtypelabs/persona
 
+## 4.39.5
+
+### Patch Changes
+
+- f853794: Improve streaming Markdown handling for deeply nested blockquotes.
+
 ## 4.39.4
 
 ### Patch Changes
